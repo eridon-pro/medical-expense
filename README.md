@@ -61,7 +61,7 @@ medical-expense/
 
 ### 動作環境
 
-- Python 3.10 以上（プロジェクトの `requires-python` 指定を優先）
+- Python 3.14 以上
 - [uv](https://docs.astral.sh/uv/)
 - openpyxl、PyYAML、python-dotenv
 - 確認用 xlsx を編集できる表計算ソフト、または Google スプレッドシート
@@ -82,6 +82,14 @@ uv run python main.py --help
 
 ルートに `.env` を作成します。以下は架空の氏名です。実際の利用時には申告に使用する氏名を設定してください。
 
+サンプルファイルをコピーして、プロジェクトルートに `.env` を作成します。
+
+```bash
+cp -n .env.example .env
+```
+
+`.env` を編集し、実際の受診者の氏名を設定してください。以下は架空の氏名による設定例です。
+
 ```dotenv
 PATIENT1="山田 太郎"
 PATIENT2="山田 花子"
@@ -92,6 +100,14 @@ PATIENT2="山田 花子"
 ### 分類ルールの設定
 
 `config/rules.yaml` を作成します。以下は動作する設定例です。実際の取引内容やカテゴリに合わせて調整してください。
+
+サンプルファイルをコピーして、`config/rules.yaml` を作成します。
+
+```bash
+cp -n config/rules.example.yaml config/rules.yaml
+```
+
+`config/rules.yaml` を編集し、受診者の氏名や実際の取引内容、カテゴリに合わせて調整してください。以下は動作する設定例です。
 
 ```yaml
 version: 1
