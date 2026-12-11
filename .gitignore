@@ -23,6 +23,9 @@ wheels/
 # macOS
 .DS_Store
 
+# Backup files
+*.bak
+
 # Excel temporary files
 ~$*.xlsx
 
