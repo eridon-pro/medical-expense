@@ -6,8 +6,8 @@ patient_rules:
   - id: patient_001
     priority: 100
     match:
-      content_contains: "山田 太郎"
-    patient: "山田 太郎"
+      content_contains: "山田　太郎"
+    patient: "山田　太郎"
 extraction_rules:
   - category: "健康・医療"
     subcategories: ["医療費", "薬"]
