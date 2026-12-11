@@ -1,0 +1,51 @@
+version: 1
+patient_default:
+  patient: null
+  review_required: true
+patient_rules:
+  - id: patient_001
+    priority: 100
+    match:
+      content_contains: "山田 太郎"
+    patient: "山田 太郎"
+extraction_rules:
+  - category: "健康・医療"
+    subcategories: ["医療費", "薬"]
+  - category: "交通費"
+    subcategories: ["電車", "バス", "タクシー"]
+eligibility_default: review
+eligibility_rules:
+  - id: eligibility_001
+    priority: 100
+    match: {content_contains: "予防接種"}
+    eligibility: ineligible
+  - id: eligibility_002
+    priority: 100
+    match: {content_contains: "人間ドック"}
+    eligibility: review
+  - id: eligibility_003
+    priority: 60
+    match: {category_equals: "健康・医療", subcategory_equals: "医療費"}
+    eligibility: eligible
+  - id: eligibility_004
+    priority: 60
+    match: {category_equals: "健康・医療", subcategory_equals: "薬"}
+    eligibility: review
+expense_type_default: null
+expense_type_rules:
+  - id: expense_type_001
+    priority: 80
+    match: {content_contains: "薬局"}
+    expense_type: medicine
+  - id: expense_type_002
+    priority: 60
+    match: {category_equals: "健康・医療", subcategory_equals: "医療費"}
+    expense_type: treatment
+  - id: expense_type_003
+    priority: 60
+    match: {category_equals: "健康・医療", subcategory_equals: "薬"}
+    expense_type: medicine
+  - id: expense_type_004
+    priority: 60
+    match: {category_equals: "交通費"}
+    expense_type: other

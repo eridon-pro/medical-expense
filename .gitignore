@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Python
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Excel temporary files
+~$*.xlsx
+
+# Personal and sensitive data
+/input/
+/output/
+/config/rules.yaml
+
+# NTA official Excel templates
+/templates/*.xlsx
